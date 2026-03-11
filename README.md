@@ -5,11 +5,31 @@ A powerful Next.js application for creating stunning SVG gradient backgrounds wi
 ## Features
 
 - **Real-time Preview**: See your gradient backgrounds update instantly as you modify colors
+- **Color Wheel Selector**: Interactive color wheel for selecting colors with intuitive drag-and-drop
+- **Dual Selection Modes**:
+  - **Free Mode**: Select any two colors freely on the color wheel
+  - **Recommended Mode**: Choose from professional color harmony algorithms
+- **Color Harmony Algorithms**:
+  - 互补色 (Complementary)
+  - 邻近色 (Analogous)
+  - 三元色 (Triadic)
+  - 分裂互补 (Split-Complementary)
+  - 四元色 (Tetradic)
 - **Custom Color Palettes**: Add up to 8 colors to create unique gradients
 - **Preset Templates**: Choose from professionally designed color combinations
 - **API Integration**: Generate gradients programmatically via REST API
 - **SVG Export**: Download your creations as high-quality SVG files
 - **Responsive Design**: Works seamlessly on desktop and mobile devices
+
+## Color Harmony Algorithm
+
+The application uses traditional color theory based on the 12-color wheel. When you select a primary color in Recommended Mode, the system automatically generates harmonious color combinations using the following algorithms:
+
+- **Complementary (180°)**: Colors directly opposite each other on the wheel, creating high contrast
+- **Analogous (±30°)**: Colors adjacent to each other, creating harmonious, cohesive palettes
+- **Triadic (±120°)**: Three colors evenly spaced around the wheel, vibrant and balanced
+- **Split-Complementary (±150°)**: Variation of complementary using adjacent colors, less intense
+- **Tetradic (±90°)**: Four colors forming a rectangle, rich and versatile
 
 ## Getting Started
 
@@ -66,6 +86,34 @@ GET https://gbg.nuclearrockstone.xyz/api?colors=hex_FF0000&colors=hex_00FF00&wid
 - `colors`: Hex colors with `hex_` prefix (e.g., `hex_FF0000` for red)
 - `width`: Image width in pixels (100-2000)
 - `height`: Image height in pixels (100-2000)
+
+## Project Structure
+
+Key files and directories:
+
+```
+src/
+├── app/
+│   ├── page.tsx          # Main application page
+│   └── api/route.ts      # API endpoint for gradient generation
+├── components/
+│   ├── ColorWheel.tsx    # New color wheel component
+│   └── ui/               # UI components
+├── hooks/
+│   └── useGradientGenerator.tsx  # State management
+└── lib/
+    ├── utils.ts          # Extended color utility functions
+    └── constants.ts      # Color presets
+```
+
+## Color Utility Functions
+
+The application includes comprehensive color manipulation utilities in `src/lib/utils.ts`:
+
+- `hexToRgb()` / `rgbToHex()`: RGB and hex color conversion
+- `rgbToHsb()` / `hsbToRgb()`: RGB and HSB color space conversion
+- `generateColorHarmonies()`: Generates 5 different color harmony combinations
+- `getRecommendedColors()`: Returns the recommended complementary color pair
 
 ## Learn More
 
